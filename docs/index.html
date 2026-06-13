@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Squarespace Accordion Plugin Demo — Free Vanilla JS Accordion</title>
+  <meta name="description" content="Live demo of the free Squarespace Accordion plugin. Auto-converts h2/h3 headings into accessible, animated collapsible sections for Squarespace 7.1.">
+  <link rel="stylesheet" href="../dist/squarespace-accordion.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #222; line-height: 1.6; }
+    .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+    h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    .subtitle { color: #666; margin-bottom: 32px; font-size: 1rem; }
+    .demo-area { background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .demo-area h2 { font-size: 1.2rem; margin-bottom: 4px; }
+    .demo-area h2:first-of-type { margin-top: 0; }
+    .demo-area h3 { font-size: 1rem; margin-bottom: 4px; }
+    .demo-area p { margin-bottom: 12px; color: #444; }
+    .demo-area ul, .demo-area ol { padding-left: 24px; margin-bottom: 12px; color: #444; }
+    .demo-area li { margin-bottom: 4px; }
+    .config-box { background: #f0f4f8; border-radius: 6px; padding: 16px 20px; margin-bottom: 32px; font-size: .9rem; }
+    .config-box code { background: #dde3ed; padding: 2px 6px; border-radius: 3px; font-size: .85rem; }
+    .config-box a { color: #1a6dd4; text-decoration: underline; }
+    .config-box a:hover { color: #0d4a9e; }
+    footer { margin-top: 40px; text-align: center; color: #888; font-size: .85rem; }
+    footer a { color: #1a6dd4; }
+    pre { background: #1e1e2e; color: #cdd6f4; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: .85rem; margin-bottom: 12px; }
+    code { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Squarespace Accordion Plugin</h1>
+    <p class="subtitle">Free vanilla JS accordion for Squarespace 7.1. Auto-converts headings into collapsible sections. <a href="https://github.com/markrecabo/squarespace-accordion">View on GitHub</a></p>
+
+    <div class="config-box">
+      <strong>How to install:</strong> Add this to your Squarespace site via <strong>Code Injection → Header</strong>:<br>
+      <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markrecabo/squarespace-accordion@latest/dist/squarespace-accordion.css"&gt;</code><br>
+      <code>&lt;script src="https://cdn.jsdelivr.net/gh/markrecabo/squarespace-accordion@latest/dist/squarespace-accordion.js"&gt;&lt;/script&gt;</code><br>
+      <code>&lt;script&gt;SquarespaceAccordion.init();&lt;/script&gt;</code>
+      <br><br>
+      Built by <a href="https://markrecabo.com">Mark Recabo</a>, a WordPress and Squarespace web developer. Check out <a href="https://markrecabo.com/downloads/category/squarespace-plugin/">more free Squarespace plugins</a>.
+    </div>
+
+    <div class="demo-area" id="accordion-demo">
+      <h2>What is an Accordion?</h2>
+      <p>An accordion is a vertically stacked list of headings that can be clicked to reveal or hide associated content. It's a space-efficient way to organize large amounts of content on your Squarespace site.</p>
+      <p>Accordions improve user experience by letting readers quickly scan topics and dive into what interests them. They also reduce page height on mobile devices, creating a cleaner layout.</p>
+
+      <h2>Why Use This Plugin?</h2>
+      <h3>Zero Dependencies</h3>
+      <p>No jQuery, no framework, no third-party libraries. Pure vanilla JavaScript that works with Squarespace's native script loading. Squarespace loads jQuery asynchronously, which unreliable for plugin code — this script avoids that problem entirely.</p>
+
+      <h3>Accessible by Default</h3>
+      <p>Every accordion includes proper ARIA attributes: <code>aria-expanded</code> on toggle buttons, <code>aria-controls</code> linking buttons to panels, <code>role="region"</code> on content panels, and full keyboard support (Enter/Space to toggle, Tab to navigate).</p>
+
+      <h3>Smooth CSS Animations</h3>
+      <p>The plugin uses CSS <code>grid-template-rows: 0fr → 1fr</code> for smooth open/close transitions. No JavaScript height calculations, no layout shifts. Respects <code>prefers-reduced-motion</code> for accessibility.</p>
+
+      <h2>Installation</h2>
+      <p>Add the CSS and JS to your Squarespace site via <strong>Settings → Advanced → Code Injection → Header</strong>, then call <code>SquarespaceAccordion.init()</code> in a script tag. Works site-wide or per-page via Code Blocks.</p>
+
+      <h2>Customization</h2>
+      <p>Override CSS variables to match your site's design:</p>
+      <pre>--sqs-accordion-bg: #fafafa;
+--sqs-accordion-hover-bg: #f0f0f0;
+--sqs-accordion-border: #d0d0d0;
+--sqs-accordion-radius: 8px;
+--sqs-accordion-arrow-color: #555;</pre>
+      <p>Pass configuration options to <code>SquarespaceAccordion.init()</code>:</p>
+      <pre>SquarespaceAccordion.init({
+  headingSelector: 'h2, h3, h4',
+  firstItemOpen: false,
+  allowMultiple: true
+});</pre>
+
+      <h2>Compatibility</h2>
+      <p>Tested on Squarespace 7.1 (Brine and Catalyst families). Works in all modern browsers — Chrome, Firefox, Safari, and Edge. The plugin runs as an IIFE, so it executes immediately when injected via Code Injection without waiting for DOMContentLoaded.</p>
+    </div>
+
+    <footer>
+      <p><a href="https://github.com/markrecabo/squarespace-accordion">Squarespace Accordion Plugin</a> by <a href="https://markrecabo.com">Mark Recabo</a>. MIT License.</p>
+    </footer>
+  </div>
+
+  <script src="../dist/squarespace-accordion.js"></script>
+  <script>SquarespaceAccordion.init({ scope: '#accordion-demo' });</script>
+</body>
+</html>

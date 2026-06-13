@@ -1,0 +1,97 @@
+:root {
+  --sqs-accordion-bg: #ffffff;
+  --sqs-accordion-hover-bg: #f7f7f7;
+  --sqs-accordion-border: #e0e0e0;
+  --sqs-accordion-radius: 6px;
+  --sqs-accordion-padding: 16px 20px;
+  --sqs-accordion-transition: 300ms ease;
+  --sqs-accordion-arrow-color: #888;
+  --sqs-accordion-arrow-size: 8px;
+  --sqs-accordion-font-size: 1rem;
+  --sqs-accordion-gap: 8px;
+}
+
+.sqs-accordion-wrap {
+  border: 1px solid var(--sqs-accordion-border);
+  border-radius: var(--sqs-accordion-radius);
+  overflow: hidden;
+  margin-bottom: var(--sqs-accordion-gap);
+}
+
+.sqs-accordion-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--sqs-accordion-padding);
+  background: var(--sqs-accordion-bg);
+  border: none;
+  cursor: pointer;
+  font-size: var(--sqs-accordion-font-size);
+  font-weight: 600;
+  text-align: left;
+  color: inherit;
+  transition: background var(--sqs-accordion-transition);
+}
+
+.sqs-accordion-btn:hover {
+  background: var(--sqs-accordion-hover-bg);
+}
+
+.sqs-accordion-btn:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: -2px;
+}
+
+.sqs-accordion-btn::after {
+  content: '';
+  display: inline-block;
+  width: var(--sqs-accordion-arrow-size);
+  height: var(--sqs-accordion-arrow-size);
+  border-right: 2px solid var(--sqs-accordion-arrow-color);
+  border-bottom: 2px solid var(--sqs-accordion-arrow-color);
+  transform: rotate(45deg);
+  transition: transform var(--sqs-accordion-transition);
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.sqs-accordion-wrap.open .sqs-accordion-btn::after {
+  transform: rotate(-135deg);
+}
+
+.sqs-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--sqs-accordion-transition);
+  max-height: 0px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sqs-accordion-panel > * {
+  min-height: 0;
+}
+
+.sqs-accordion-wrap.open .sqs-accordion-panel {
+  grid-template-rows: 1fr;
+  max-height: none;
+}
+
+.sqs-accordion-panel > div,
+.sqs-accordion-panel > p,
+.sqs-accordion-panel > ul,
+.sqs-accordion-panel > ol,
+.sqs-accordion-panel > blockquote {
+  padding: 0 20px 16px;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sqs-accordion-panel {
+    transition-duration: 0.01ms;
+  }
+  .sqs-accordion-btn::after {
+    transition-duration: 0.01ms;
+  }
+}

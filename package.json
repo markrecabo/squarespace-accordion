@@ -1,0 +1,28 @@
+{
+  "name": "squarespace-accordion",
+  "version": "1.0.0",
+  "description": "Free vanilla JS accordion plugin for Squarespace 7.1. Auto-converts h2/h3 headings into accessible, animated collapsible sections. Zero dependencies.",
+  "main": "dist/squarespace-accordion.js",
+  "files": [
+    "dist/",
+    "src/"
+  ],
+  "keywords": [
+    "squarespace",
+    "accordion",
+    "squarespace-plugin",
+    "vanilla-js",
+    "accessible",
+    "squarespace-7-1"
+  ],
+  "author": "Mark Recabo (https://markrecabo.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markrecabo/squarespace-accordion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/markrecabo/squarespace-accordion/issues"
+  },
+  "homepage": "https://github.com/markrecabo/squarespace-accordion"
+}
